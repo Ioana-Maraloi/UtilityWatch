@@ -36,3 +36,5 @@ Desktop.ini
 # Local database files
 postgres_data/
 *.sqlite3
+
+scripts/gis/.cache/
