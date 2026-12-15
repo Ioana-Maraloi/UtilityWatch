@@ -1,1 +1,62 @@
-<p>login works!</p>
+<section class="auth-page">
+  <div class="auth-story">
+    <p class="eyebrow">Bine ai revenit</p>
+    <h1>Orașul tău, la un pas distanță.</h1>
+    <p>
+      Autentifică-te în contul UtilityWatch pentru a continua.
+    </p>
+    <div class="auth-note">
+      <span class="auth-note-mark" aria-hidden="true">✦</span>
+      <span>Un spațiu digital dedicat comunității din București.</span>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-card-heading">
+      <h2>Autentificare</h2>
+      <p>Introdu datele contului tău pentru a continua.</p>
+    </div>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="email">Adresă de email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="nume@exemplu.ro"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="password">Parolă</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Introdu parola"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      @if (error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+
+      <button class="primary-button auth-submit" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Se autentifică…' : 'Intră în cont' }}
+        @if (!loading) {
+          <span aria-hidden="true">→</span>
+        }
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Nu ai încă un cont?
+      <a routerLink="/register">Creează unul</a>
+    </p>
+  </div>
+</section>

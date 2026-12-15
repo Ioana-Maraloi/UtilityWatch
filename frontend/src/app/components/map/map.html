@@ -1,1 +1,6 @@
-<p>map works!</p>
+<div class="map-shell">
+  <div #mapContainer class="map-view" role="application" aria-label="Hartă interactivă a Bucureștiului"></div>
+  @if (errorMessage) {
+    <p class="map-error" role="alert">{{ errorMessage }}</p>
+  }
+</div>

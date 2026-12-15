@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.map-shell {
+  position: relative;
+}
+
+.map-view {
+  width: 100%;
+  height: clamp(360px, 68vh, 720px);
+  overflow: hidden;
+  background: #e8f0ed;
+}
+
+.map-error {
+  position: absolute;
+  inset: auto 16px 16px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #f1c7cb;
+  border-radius: 12px;
+  background: #fff5f5;
+  color: #8f1d29;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}

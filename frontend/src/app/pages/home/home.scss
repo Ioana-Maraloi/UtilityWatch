@@ -1,0 +1,40 @@
+.home-page {
+  width: min(1440px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.home-heading {
+  margin-bottom: 16px;
+}
+
+.home-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  letter-spacing: -0.04em;
+}
+
+.home-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.home-map {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #e8f0ed;
+}
+
+.home-map app-map {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .home-page {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+  }
+}
