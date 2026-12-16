@@ -1,0 +1,48 @@
+<section class="section-shell profile-page">
+  <div class="profile-heading">
+    <p class="section-kicker">Contul tău</p>
+    <h1 class="section-title">Profilul meu</h1>
+    <p class="section-description">Datele tale de cont, într-un singur loc.</p>
+  </div>
+
+  @if (auth.user(); as user) {
+    <article class="profile-card">
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true">{{ user.full_name.slice(0, 1).toUpperCase() }}</div>
+        <div>
+          <p class="profile-label">Utilizator UtilityWatch</p>
+          <h2>{{ user.full_name }}</h2>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="profile-detail">
+          <span class="profile-detail-icon" aria-hidden="true">@</span>
+          <div>
+            <span class="profile-label">Adresă de email</span>
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+        <div class="profile-detail">
+          <span class="profile-detail-icon" aria-hidden="true">✦</span>
+          <div>
+            <span class="profile-label">Tip de cont</span>
+            <p>
+              @if (user.role === 'citizen') {
+                Cetățean
+              } @else if (user.role === 'dispatcher') {
+                Dispecer
+              } @else {
+                Administrator
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="profile-footnote">
+        Pentru modificarea datelor contului, contactează administratorul platformei.
+      </p>
+    </article>
+  }
+</section>

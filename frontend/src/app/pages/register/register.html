@@ -1,1 +1,98 @@
-<p>register works!</p>
+<section class="auth-page register-page">
+  <div class="auth-story">
+    <p class="eyebrow">Începe aici</p>
+    <h1>Fă parte dintr-o comunitate mai conectată.</h1>
+    <p>
+      Creează-ți contul UtilityWatch în câteva momente și pregătește-ți spațiul personal.
+    </p>
+    <div class="auth-note">
+      <span class="auth-note-mark" aria-hidden="true">✦</span>
+      <span>Contul tău este protejat și parolele nu sunt afișate.</span>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-card-heading">
+      <h2>Creează un cont</h2>
+      <p>Completează datele de mai jos pentru a te înregistra.</p>
+    </div>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="full_name">Nume complet</label>
+        <input
+          id="full_name"
+          type="text"
+          formControlName="full_name"
+          placeholder="Numele tău"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="email">Adresă de email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="nume@exemplu.ro"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="password">Parolă</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Alege o parolă"
+          autocomplete="new-password"
+          maxlength="72"
+          aria-describedby="password-guidance"
+          required
+        />
+        <div class="password-guidance" id="password-guidance" aria-live="polite">
+          <p class="password-guidance-title">Cerințe pentru parolă</p>
+          <span
+            class="password-requirement"
+            [class.met]="form.controls.password.value.length >= 8 && form.controls.password.value.length <= 72"
+          >
+            <span class="password-requirement-mark" aria-hidden="true">✓</span>
+            Între 8 și 72 de caractere
+          </span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="confirm_password">Confirmă parola</label>
+        <input
+          id="confirm_password"
+          type="password"
+          formControlName="confirm_password"
+          placeholder="Scrie din nou parola"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      @if (error) {
+        <p class="form-error" role="alert">{{ error }}</p>
+      }
+
+      <button class="primary-button auth-submit" type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Se creează contul…' : 'Creează contul' }}
+        @if (!loading) {
+          <span aria-hidden="true">→</span>
+        }
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Ai deja un cont?
+      <a routerLink="/login">Autentifică-te</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+.workspace-page {
+  min-height: 65vh;
+}
+
+.workspace-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.workspace-card {
+  display: flex;
+  max-width: 850px;
+  align-items: flex-start;
+  gap: 22px;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(229, 244, 239, 0.72), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.workspace-symbol {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--mint);
+  color: var(--teal-dark);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.workspace-overline {
+  margin: 0 0 9px;
+  color: var(--teal-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.workspace-card h2 {
+  max-width: 590px;
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.workspace-card p:last-child {
+  max-width: 600px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 620px) {
+  .workspace-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-card {
+    flex-direction: column;
+  }
+}

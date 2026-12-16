@@ -1,1 +1,39 @@
-<p>navbar works!</p>
+<nav class="site-nav" aria-label="Navigare principală">
+  <div class="nav-inner">
+    <a routerLink="/" class="brand" aria-label="UtilityWatch, pagina principală">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M5 18.5h5.2l3.1-8 5.2 13 3.2-7H27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="brand-name">Utility<span>Watch</span></span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Acasă</a>
+
+      @if (auth.user(); as user) {
+        @if (user.role === 'citizen') {
+          <a routerLink="/monitored-addresses" routerLinkActive="is-active">Adrese monitorizate</a>
+        }
+
+        @if (user.role === 'dispatcher') {
+          <a routerLink="/dispatcher" routerLinkActive="is-active">Dispecerat</a>
+        }
+
+        @if (user.role === 'admin') {
+          <a routerLink="/admin" routerLinkActive="is-active">Administrare</a>
+        }
+
+        <a class="profile-link" routerLink="/profile" routerLinkActive="is-active">
+          <span class="nav-avatar" aria-hidden="true">{{ user.full_name.slice(0, 1).toUpperCase() }}</span>
+          <span>{{ user.full_name }}</span>
+        </a>
+        <button class="logout-button" type="button" (click)="logout()">Deconectare</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="is-active">Autentificare</a>
+        <a class="nav-cta" routerLink="/register" routerLinkActive="is-active">Creează cont</a>
+      }
+    </div>
+  </div>
+</nav>

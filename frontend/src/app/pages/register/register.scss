@@ -1,0 +1,77 @@
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+  padding: 32px;
+  background: white;
+  border-radius: 12px;
+}
+
+h1 {
+  text-align: center;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+}
+
+p {
+  text-align: center;
+}
+.register-page {
+  align-items: start;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.register-page .auth-card {
+  margin: 0;
+}
+
+.register-page .auth-form {
+  gap: 13px;
+}
+
+.register-page .auth-card-heading {
+  margin-bottom: 21px;
+}
+
+.register-page .auth-note {
+  margin-top: 26px;
+}
+
+@media (max-width: 760px) {
+  .register-page {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
