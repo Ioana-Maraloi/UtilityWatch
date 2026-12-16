@@ -1,5 +1,11 @@
 <div class="map-shell">
   <div #mapContainer class="map-view" role="application" aria-label="Hartă interactivă a Bucureștiului"></div>
+  <div class="map-legend" aria-label="Legendă infrastructură">
+    <span class="map-legend-title">Infrastructură</span>
+    <span><i class="legend-dot electricity"></i> Electricitate</span>
+    <span><i class="legend-dot heating"></i> Termoficare</span>
+    <span><i class="legend-dot water"></i> Apă</span>
+  </div>
   @if (errorMessage) {
     <p class="map-error" role="alert">{{ errorMessage }}</p>
   }

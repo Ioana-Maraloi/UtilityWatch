@@ -12,6 +12,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## ArcGIS map
+
+The home page uses the ArcGIS World Topographic Map tile service by default. To use the tutorial's `arcgis/topographic` basemap style instead, configure an ArcGIS API key with the **Basemaps** privilege:
+
+1. Create a browser API key in your ArcGIS account and restrict its allowed referrers to your local development URL and deployed frontend domain.
+2. Set `arcgisApiKey` in `src/environments/environment.development.ts` for local work. Set the production value through your deployment's frontend environment configuration.
+3. Do not use the backend `.ENV` key in the frontend. A browser key is included in client-side code, so restrict its referrers and privileges.
+
+With an empty `arcgisApiKey`, the map still uses ArcGIS—through its public World Topographic Map tile service—and does not need a key.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

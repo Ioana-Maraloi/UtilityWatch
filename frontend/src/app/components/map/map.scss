@@ -14,6 +14,54 @@
   background: #e8f0ed;
 }
 
+.map-legend {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 8px;
+  min-width: 154px;
+  padding: 12px 14px;
+  border: 1px solid rgba(220, 232, 228, 0.95);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 8px rgba(23, 47, 50, 0.12);
+  color: #294342;
+  font-size: 0.78rem;
+}
+
+.map-legend-title {
+  margin-bottom: 1px;
+  font-weight: 750;
+}
+
+.map-legend > span:not(.map-legend-title) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(23, 47, 50, 0.25);
+}
+
+.legend-dot.electricity {
+  background: #e3972a;
+}
+
+.legend-dot.heating {
+  background: #c54e46;
+}
+
+.legend-dot.water {
+  background: #2d84be;
+}
+
 .map-error {
   position: absolute;
   inset: auto 16px 16px;
@@ -25,4 +73,14 @@
   color: #8f1d29;
   font-size: 0.86rem;
   line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .map-legend {
+    top: 10px;
+    right: 10px;
+    min-width: 130px;
+    padding: 9px 10px;
+    font-size: 0.7rem;
+  }
 }
